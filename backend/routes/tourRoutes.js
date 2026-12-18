@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { getTours, getTourBySlug, createTour, updateTour, deleteTour } = require('../controllers/tourController');
+const { requireAuth, requireAdmin } = require('../middleware/auth');
+router.get('/', getTours);
+router.get('/:slug', getTourBySlug);
+router.post('/', requireAuth, requireAdmin, createTour);
+router.put('/:id', requireAuth, requireAdmin, updateTour);
+router.delete('/:id', requireAuth, requireAdmin, deleteTour);
+module.exports = router;
