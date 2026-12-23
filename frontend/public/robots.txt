@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ishikatoursandtravels.com/sitemap.xml
+Sitemap: https://api.ishikatourandtravels.com/sitemap.xml
