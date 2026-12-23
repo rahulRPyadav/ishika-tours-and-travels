@@ -1,8 +1,9 @@
+
 const express = require('express');
 const router = express.Router();
 const Tour = require('../models/Tour');
 
-const SITE_URL = 'https://www.ishikatoursandtravels.com';
+const SITE_URL = 'https://ishikatourandtravels.com';
 
 const escapeXml = (value) =>
   String(value).replace(/[<>&'"]/g, (char) => ({
@@ -58,6 +59,7 @@ ${[...staticUrls, ...tourUrls].join('')}
 
     res.set('Content-Type', 'application/xml; charset=utf-8');
     res.set('Cache-Control', 'public, max-age=300');
+
     return res.status(200).send(xml);
   } catch (error) {
     console.error('Sitemap generation failed:', error.message);
